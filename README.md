@@ -20,13 +20,14 @@ Names, arguments and output files are those of general-tools 1.4.4, so build scr
 
 ## Install
 
-You need [rustup](https://rustup.rs/). In a clone of this repository, run:
+You need [rustup](https://rustup.rs/). It reads `rust-toolchain.toml` and installs the toolchain that the project names.
 
 ```sh
-cargo install --locked --path crates/general-tools
+# the programs, into ~/.cargo/bin
+cargo install --locked --git https://github.com/homebrew-oxide/general-tools-oxide general-tools
 ```
 
-The programs go to `~/.cargo/bin`. Put that folder in your `PATH` before `/opt/devkitpro/tools/bin` to use them instead of the devkitPro ones.
+If devkitPro is installed, put `~/.cargo/bin` before `/opt/devkitpro/tools/bin` in `PATH`.
 
 ## Quick start
 
