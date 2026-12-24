@@ -1,0 +1,7 @@
+general-tools-oxide is a Rust rewrite of general-tools.
+
+Upstream: https://github.com/devkitPro/general-tools
+Based on commit: 46086605cdc63fb02ba0ed08cdc00801ba00c6f0
+
+This is an altered version and not the original software. The upstream
+license and copyright notices apply and are kept in LICENSE.
