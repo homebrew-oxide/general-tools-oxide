@@ -1,1 +1,4 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+//! The file tools of devkitPro's general-tools. Each program is a thin wrapper around one module.
+
+pub mod bin2s;
