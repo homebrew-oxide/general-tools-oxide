@@ -3,6 +3,7 @@
 
 pub mod bin2s;
 pub mod bmp2bin;
+pub mod compile_commands;
 pub mod number;
 pub mod padbin;
 pub mod raw2c;
