@@ -9,6 +9,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use general_tools::bin2s::{self, Options};
+use general_tools::number;
 
 struct Arguments {
     options: Options,
@@ -28,33 +29,6 @@ fn usage(program: &str) {
          \x20     --apple-llvm  output for apple assembler\n\
          \x20 -H, --header      output C header\n"
     );
-}
-
-/// `strtoul` with base 0, cut to the `int` that the alignment is printed from.
-fn number(text: &[u8]) -> i32 {
-    let text = text.trim_ascii_start();
-    let (negative, text) = match text.first() {
-        Some(b'-') => (true, &text[1..]),
-        Some(b'+') => (false, &text[1..]),
-        _ => (false, text),
-    };
-    let (radix, text) = match text {
-        [b'0', b'x' | b'X', rest @ ..] => (16, rest),
-        [b'0', ..] => (8, text),
-        _ => (10, text),
-    };
-    let value = text
-        .iter()
-        .map_while(|&b| (b as char).to_digit(radix))
-        .fold(0u64, |sum, digit| {
-            sum.saturating_mul(radix.into())
-                .saturating_add(digit.into())
-        });
-    (if negative {
-        value.wrapping_neg()
-    } else {
-        value
-    }) as i32
 }
 
 fn parse(args: Vec<OsString>) -> Result<Arguments, String> {
@@ -93,7 +67,7 @@ fn parse(args: Vec<OsString>) -> Result<Arguments, String> {
             } else if is("header") {
                 parsed.header = Some(path_from(value()?)?);
             } else if is("alignment") {
-                parsed.options.alignment = number(&value()?);
+                parsed.options.alignment = number::strtoul(&value()?) as i32;
             } else if is("help") {
                 parsed.help = true;
                 return Ok(parsed);
@@ -118,7 +92,7 @@ fn parse(args: Vec<OsString>) -> Result<Arguments, String> {
                         rest.to_vec()
                     };
                     if *letter == b'a' {
-                        parsed.options.alignment = number(&value);
+                        parsed.options.alignment = number::strtoul(&value) as i32;
                     } else {
                         parsed.header = Some(path_from(value)?);
                     }

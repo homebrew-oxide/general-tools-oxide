@@ -2,3 +2,5 @@
 //! The file tools of devkitPro's general-tools. Each program is a thin wrapper around one module.
 
 pub mod bin2s;
+pub mod number;
+pub mod padbin;
