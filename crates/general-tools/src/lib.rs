@@ -4,3 +4,4 @@
 pub mod bin2s;
 pub mod number;
 pub mod padbin;
+pub mod raw2c;
